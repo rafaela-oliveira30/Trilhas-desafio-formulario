@@ -265,37 +265,13 @@ body {
     width: auto;
 }
 
-/* --- Responsividade --- */
-@media (max-width: 1024px) {
-    .form-section {
-        padding: 40px;
-    }
-}
 
-@media (max-width: 768px) {
-    .container {
-        flex-direction: column;
-    }
-
-    .illustration-section {
-        display: none; 
-    }
-
-    .form-section {
-        padding: 24px;
-        max-width: 100%;
-    }
-
-    .form-header h1 {
-        font-size: 24px; 
-    }
-
-    .button-group {
-        flex-direction: column-reverse;
-    }
-
-    .btn-cancel,
-    .btn-submit {
-        width: 100%;
-    }
+.mensagem-erro {
+    display: block;
+    color: #D93025;
+    font-size: 12px;
+    font-weight: 400;
+    margin-top: 5px;
+    min-height: 18px;
+    line-height: 1.4;
 }
