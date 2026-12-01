@@ -53,7 +53,7 @@ form.addEventListener("submit", function(event) {
 
     } else {
 
-        const numeroCPF = valorCPF.replace(/\D/g, "");
+    const numeroCPF = valorCPF.replace(/\D/g, "");
 
         if (numeroCPF.length !== 11 || /^(\d)\1{10}$/.test(numeroCPF)) {
             erroCPF.textContent = "Insira um CPF válido.";
@@ -99,6 +99,46 @@ form.addEventListener("submit", function(event) {
                     erroCPF.textContent = "Insira um CPF válido.";
 
                 }
+
+            }
+
+        }
+
+    }
+
+
+    const formatoData = /^(\d{2})\/(\d{2})\/(\d{4})$/;
+
+    const resultadoData = valorNascimento.match(formatoData);
+
+    if (resultadoData === null) {
+
+        erroNascimento.textContent = "Insira uma data no formato DD/MM/AAAA.";
+
+    } else {
+
+        const dia = Number(resultadoData[1]);
+        const mes = Number(resultadoData[2]);
+        const ano = Number(resultadoData[3]);
+
+        const data = new Date(0);
+
+        data.setFullYear(ano, mes - 1, dia);
+        data.setHours(0, 0, 0, 0);
+
+        if ( data.getDate() !== dia || data.getMonth() !== mes - 1 || data.getFullYear() !== ano || ano < 1) {
+
+            erroNascimento.textContent = "Insira uma data de nascimento válida.";
+
+        } else {
+
+            const hoje = new Date();
+
+            hoje.setHours(0, 0, 0, 0);
+
+            if (data > hoje) {
+
+                erroNascimento.textContent = "A data de nascimento não pode ser futura.";
 
             }
 
