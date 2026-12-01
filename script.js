@@ -24,4 +24,29 @@ form.addEventListener("submit", function(event) {
     erroCPF.textContent = "";
     erroNascimento.textContent = "";
 
+
+    if (!/^[0-9()\s-]+$/.test(valorTelefone)) {
+
+        erroTelefone.textContent = "Insira um número de telefone válido.";
+
+    } else {
+
+        const numeroTelefone = valorTelefone.replace(/\D/g, "");
+
+        if ((numeroTelefone.length !== 10 && numeroTelefone.length !== 11) ||
+            numeroTelefone.substring(0, 2) === "00") {
+
+            erroTelefone.textContent = "Insira um número de telefone válido.";
+        }
+    }
+
+    const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    if (!formatoEmail.test(valorEmail)) {
+        erroEmail.textContent = "Insira um endereço de e-mail válido.";
+    }
+
+
 });
+
+
