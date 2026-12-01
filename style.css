@@ -275,3 +275,7 @@ body {
     min-height: 18px;
     line-height: 1.4;
 }
+
+.input-group input:has(+ .mensagem-erro:not(:empty)) {
+    border-color: #D93025;
+}
