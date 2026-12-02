@@ -4,7 +4,7 @@ Este projeto é uma interface visual de uma página de cadastro/inscrição, des
 
 ## 🎨 Design System & Style Guide
 
-O projeto utiliza as variáveis de design definidas no Style Guide oficial:
+O projeto utiliza as variáveis de design definidas no Style Guide oficial disponibilizado no Figma:
 
 *   **Tipografia:** Fonte [Poppins](https://fonts.google.com/specimen/Poppins) (pesos 400 e 700).
 *   **Cores Principais (Brand):**
